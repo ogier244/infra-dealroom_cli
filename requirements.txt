@@ -1,0 +1,29 @@
+# Core AI / ML
+openai
+sentence-transformers
+scikit-learn
+numpy
+
+# Document parsing
+pypdf2
+pillow
+pytesseract
+pdf2image
+python-docx
+python-pptx
+openpyxl
+aiofiles
+
+# Data
+pandas
+
+# CLI & terminal UX
+rich
+
+# PDF generation
+reportlab
+matplotlib
+
+# NLP utilities
+nltk
+certifi

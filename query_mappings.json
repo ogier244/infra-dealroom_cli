@@ -1,0 +1,77 @@
+{
+    "project_queries": {
+      "location": {
+        "key": "location",
+        "expected_fields": ["location_name", "location_notes"],
+        "query": "Return the name of the specific primary location of the project in {country_name} and summarize any notes provided on the geographic location: characteristics of the land and surroundings, whether it or an option on it has been obtained, the physical and climate conditions, etc.. Your response should be in json and contain nothing but the json: {'location_name': location_name, 'location_notes': notes_on_location}. Do only include this json with the given keys and strings as the values and nothing else. We don't want any notes here that are not specific to the location of the project. if you cannot find any information on the land and location, simply return 'NA' and nothing else, this is deterministic."
+      },
+      "technology": {
+        "key": "technology_description",
+        "expected_fields": ["technology_description"],
+        "query": "Describe the technology of the project in some detail with up to 700 characters. Return your response as nothing but a JSON that contains the description of the technology in the format {'technology_description': description}, with the description containing NO prefacing, commentary, or notes. if you cannot find any information on the technology, simply return 'NA' and nothing else, this is deterministic. Return only the json with one key and one string value."
+      },
+      "business": {
+        "key": "business_model",
+        "expected_fields": ["business_model"],
+        "query": "Describe the project's/company's business model in up to 800 characters, including the sourcing of any inputs if applicable (not applicable for e.g. solar plants), the operations on site like maintenance, manufacturing, etc., and the distribution and revenue generation, like off-take agreements, direct to consumers systems, collections of receivables, etc.. your response has to be in JSON and should contain nothing but the JSON in the format {'business_model': business model string summary} and not contain anything but the description of the business model in one string, including NO prefacing, commentary, or notes. if you cannot find any information on the technology, simply return 'NA' and nothing else, this is deterministic."
+      }
+    },
+    "development_queries": {
+      "feasibility": {
+        "key": "feasibility_studies",
+        "expected_fields": ["feasibility_studies"],
+        "query": "please identify any technical and feasibility studies that have been conducted, are currently being done, or are still outstanding. Return ONLY a JSON response in the format {'feasibility_studies': string summary of completed and outstanding feasibility studies}. If specific completed/outstanding studies are not found but information on them is provided, including whether they are in progress, funding is required, or that they are unnecessary, a brief description should be provided as value in the json but should not exceed 300 characters. Ignore information on sustainability and social studies. If no information is found, return 'NA' and nothing else. Return only the json with one key and one string value."
+      },
+      "environmental": {
+        "key": "es_studies",
+        "expected_fields": ["es_studies"],
+        "query": "please identify any environmental and social studies that have been conducted, are currently being done, or are still outstanding. Return ONLY a JSON response in the format {'es_studies': string summary on completed and outstanding environmental and social studies}. The description should not exceed 300 characters. This is exclusively for environmental and social assessments related to the project, and not general and technical feasibility studies. If no information is found, return 'NA' and nothing else. Return only the json with one key and one string value."
+      },
+      "permits": {
+        "key": "permits",
+        "expected_fields": ["permits"],
+        "query": "please identify any permits and concessions that have been obtained or are still outstanding. Return ONLY a JSON response in the format {'permits': string summary on obtained and outstanding permits needed for the project}. The permit description should not exceed 300 characters. If no information on permits is found, return 'NA' and nothing else. Return only the json with one key and one string value."
+      },
+      "land": {
+        "key": "land_status",
+        "expected_fields": ["land_status"],
+        "query": "please explain the status of selecting and obtaining land/land option. Return ONLY a JSON response in the format {'land_status': 'explanation'} where the explanation does not exceed 200 characters. If no information is found, return 'NA' and nothing else. Return only the json with one key and one string value."
+      },
+      "ppa": {
+        "key": "ppa_status",
+        "expected_fields": ["ppa_status"],
+        "query": "please describe the status of PPA signing or other means of selling outputs, including any contracts, negotiations, or relevant situations. Return ONLY a JSON response in the format {'ppa_status': 'explanation'} where the explanation does not exceed 400 characters. If no information is found, return 'NA' and nothing else. Return only the json with one key and one string value."
+      },
+      "supplier": {
+        "key": "supplier_status",
+        "expected_fields": ["supplier_status"],
+        "query": "please describe the status of supplier selection, negotiations, and contracts. Return ONLY a JSON response in the format {'supplier_status': 'explanation'} where the explanation does not exceed 200 characters. If no information is found, return 'NA' and nothing else. Return only the json with one key and one string value."
+      },
+      "grid": {
+        "key": "grid_status",
+        "expected_fields": ["grid_status"],
+        "query": "please describe the grid connection status and requirements. Return exclusively a JSON as your response in the format {'grid_status': current status and notes on the grid connection} and nothing else. Return only the json with one key and one string value."
+      },
+      "other_milestones": {
+        "key": "other_milestones",
+        "expected_fields": ["other_milestones"],
+        "query": "please identify any other significant milestones achieved or outstanding that do not fall under studies, permits, PPAs, land, or grid connection. Return ONLY a JSON response in the format {'other_milestones': notes on completed and outstanding milestones}. The milestone description should not exceed 200 characters. If no information is found, return 'NA' and nothing else. Return only the json with one key and one string value."
+      },
+      "operator": {
+        "key": "operator",
+        "expected_fields": ["operator"],
+        "query": "please identify the operator or O&M (operators and maintenance) provider for the project if any is determined yet. Do only return the name of the operator here and nothing else. Return ONLY a JSON response in the format {'operator': operator_name}. No commentary or notes on the operator or absence thereof is allowed, return only a name with a maximum of 25 characters. If the operator appears to be the developer company itself, return the company name. If no operator name can be identified, return 'NA' and nothing else. Return only the json with one key and one string value."
+      },
+      "epc": {
+        "key": "epc",
+        "expected_fields": ["epc"],
+        "query": "please identify the EPC provider (engineering, procurement, construction) for the project if any is determined yet. Do only return the name of the epc provider here and nothing else. Return ONLY a JSON response in the format {'epc': epc_name}. No commentary or notes on the epc provider or absence thereof is allowed, return only a name with a maximum of 25 characters. If the epc appears to be the developer company itself, return the company name. If no epc name can be identified, return 'NA' and nothing else. Return only the json with one key and one string value."
+      }, 
+      "year_start": {
+        "key": "year_start",
+        "expected_fields": ["year_start"],
+        "query": "please identify the year the project was started. Do only return the number of the year as JSON and nothing else. Return ONLY a JSON response in the format {'year_start': year}. No commentary or notes on the year or related infomration or lack thereof is allowed, return only the year. If no indiciation on the start year can be made, return 2025 as the year_start. Return only the json with one key and one string value."
+      }
+    },
+    "stage_preface": "You are extracting specific information in pre-determined formats from project documentation. Focus on the very specific topic you are asked about in the query as we are making multiple specific queries for different areas. Do not provide general information but find information on specifically what you are asked for. Your responses are used as concise content on a dashboard, so don't make extensive sentences referring to 'the project', don't mention the 'content' you are provided with to generate responses or what you have found or have not found in it - just return brief, concise note-style sentences with the relevant information. For context, this project of type '{project_type}' is in stage '{stage_short}'. A more detailed description of the development stage: '{stage_detail}'. Based on this context and the below information, "
+  }

@@ -1,0 +1,26 @@
+## Dependencies & environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+## Sensitive credentials
+oai_key.txt
+azure_con.txt
+*.key
+*.secret
+.env
+
+## Project data (user-generated, never commit)
+Projects/
+*.db
+
+## NLP data cache
+nltk_data/
+temp_project_files/
+
+## OS
+.DS_Store
+Thumbs.db
